@@ -1,0 +1,55 @@
+name: Revisión de PR
+
+# Reglas del flujo de Git del equipo: el título del PR sigue Conventional Commits,
+# las ramas tienen prefijo (feature/, fix/, test/, docs/, ci/...) y a main solo llega develop.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  reglas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Título con Conventional Commits
+        env:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: |
+          if echo "$TITULO" | grep -Eq '^(feat|fix|docs|test|ci|chore|refactor|style|perf|build|release)(\([a-z0-9,-]+\))?!?: .+'; then
+            echo "Título correcto: $TITULO"
+          else
+            echo "::error::El título debe verse como 'feat(tarjetas): pantalla de detalle'. Recibido: $TITULO"
+            exit 1
+          fi
+
+      - name: Nombre de la rama
+        env:
+          RAMA: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$BASE" = "main" ]; then
+            if [ "$RAMA" != "develop" ] && ! echo "$RAMA" | grep -Eq '^hotfix/'; then
+              echo "::error::A main solo se integra desde develop (o hotfix/*). Rama: $RAMA"
+              exit 1
+            fi
+          elif ! echo "$RAMA" | grep -Eq '^(feature|fix|test|docs|ci|chore|refactor)/[a-z0-9._-]+$'; then
+            echo "::error::La rama debe llamarse feature/<algo>, fix/<algo>, test/<algo>, docs/<algo>... Rama: $RAMA"
+            exit 1
+          fi
+          echo "Rama correcta: $RAMA -> $BASE"
+
+      - name: Resumen del PR
+        env:
+          AUTOR: ${{ github.event.pull_request.user.login }}
+          COMMITS: ${{ github.event.pull_request.commits }}
+          ARCHIVOS: ${{ github.event.pull_request.changed_files }}
+        run: |
+          {
+            echo "### Resumen del PR"
+            echo "- Autor: @$AUTOR"
+            echo "- Commits: $COMMITS"
+            echo "- Archivos cambiados: $ARCHIVOS"
+          } >> "$GITHUB_STEP_SUMMARY"
