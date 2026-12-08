@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat para el cambio de idioma dentro de la app; los colores reales los pone Compose. -->
+    <style name="Theme.IkaMoney" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/arena</item>
+        <item name="android:statusBarColor">@color/azul</item>
+        <item name="android:navigationBarColor">@color/crema</item>
+    </style>
+</resources>
