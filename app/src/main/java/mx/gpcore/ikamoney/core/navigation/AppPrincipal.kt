@@ -62,6 +62,7 @@ import mx.gpcore.ikamoney.core.ui.theme.Ika
 import mx.gpcore.ikamoney.deudas.views.DeudaFormScreen
 import mx.gpcore.ikamoney.movimientos.views.MovimientoFormScreen
 import mx.gpcore.ikamoney.movimientos.views.MovimientosScreen
+import mx.gpcore.ikamoney.perfil.views.PerfilScreen
 import mx.gpcore.ikamoney.priorizador.views.PriorizadorScreen
 import mx.gpcore.ikamoney.score.views.ScoreScreen
 import mx.gpcore.ikamoney.tarjetas.views.MsiFormScreen
@@ -187,6 +188,7 @@ fun AppPrincipal(sesion: Sesion) {
 
                 composable(Rutas.ALERTAS) { AlertasScreen() }
                 composable(Rutas.ACTIVIDAD) { ActividadScreen() }
+                composable(Rutas.PERFIL) { PerfilScreen(sesion) }
             }
         }
     }
