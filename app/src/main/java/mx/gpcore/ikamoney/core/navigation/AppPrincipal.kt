@@ -57,6 +57,8 @@ import mx.gpcore.ikamoney.core.session.Sesion
 import mx.gpcore.ikamoney.core.ui.components.contenedorApp
 import mx.gpcore.ikamoney.core.ui.theme.Ika
 import mx.gpcore.ikamoney.deudas.views.DeudaFormScreen
+import mx.gpcore.ikamoney.movimientos.views.MovimientoFormScreen
+import mx.gpcore.ikamoney.movimientos.views.MovimientosScreen
 import mx.gpcore.ikamoney.tarjetas.views.MsiFormScreen
 import mx.gpcore.ikamoney.tarjetas.views.TarjetaDetalleScreen
 import mx.gpcore.ikamoney.tarjetas.views.TarjetaFormScreen
@@ -160,6 +162,8 @@ fun AppPrincipal(sesion: Sesion) {
                 composable(Rutas.MSI_FORM, arguments = listOf(navArgument("tarjetaId") { type = NavType.LongType })) { e ->
                     MsiFormScreen(tarjetaId = e.arguments?.getLong("tarjetaId") ?: 0L, alGuardar = { nav.popBackStack() })
                 }
+                composable(Rutas.MOVIMIENTOS) { MovimientosScreen(alNuevo = { nav.navigate(Rutas.MOVIMIENTO_FORM) }) }
+                composable(Rutas.MOVIMIENTO_FORM) { MovimientoFormScreen(alGuardar = { nav.popBackStack() }) }
 
             }
         }
