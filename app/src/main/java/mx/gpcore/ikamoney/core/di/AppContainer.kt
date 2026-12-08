@@ -6,6 +6,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import mx.gpcore.ikamoney.auth.repositories.AuthRepository
+import mx.gpcore.ikamoney.auth.services.AuthService
+import mx.gpcore.ikamoney.auth.services.GoogleAuthService
 import mx.gpcore.ikamoney.core.database.CacheJson
 import mx.gpcore.ikamoney.core.database.IkaDatabase
 import mx.gpcore.ikamoney.core.network.ClienteApi
@@ -35,4 +38,7 @@ class AppContainer(context: Context) {
         },
     )
 
+    val googleAuth = GoogleAuthService()
+
+    val authRepository = AuthRepository(api.crear<AuthService>(), almacenSesion, baseLocal, json)
 }
