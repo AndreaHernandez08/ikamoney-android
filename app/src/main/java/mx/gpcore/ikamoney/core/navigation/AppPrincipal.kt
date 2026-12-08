@@ -53,6 +53,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import kotlinx.coroutines.launch
 import mx.gpcore.ikamoney.R
+import mx.gpcore.ikamoney.actividad.views.ActividadScreen
+import mx.gpcore.ikamoney.alertas.views.AlertasScreen
 import mx.gpcore.ikamoney.balance.views.BalanceScreen
 import mx.gpcore.ikamoney.core.session.Sesion
 import mx.gpcore.ikamoney.core.ui.components.contenedorApp
@@ -78,7 +80,12 @@ fun AppPrincipal(sesion: Sesion) {
     val rutaActual = entrada?.destination?.route
     val cajon = rememberDrawerState(DrawerValue.Closed)
     val alcance = rememberCoroutineScope()
+    val alertas = contenedorApp().alertaRepository
+    val sinLeer by alertas.sinLeer.collectAsStateWithLifecycle()
     val esPrincipal = rutaActual in RUTAS_PRINCIPALES
+
+    // El número de avisos sin leer se pide una vez al entrar.
+    LaunchedEffect(sesion.usuarioId) { alertas.listar() }
 
     ModalNavigationDrawer(
         drawerState = cajon,
@@ -103,6 +110,13 @@ fun AppPrincipal(sesion: Sesion) {
                         } else {
                             IconButton(onClick = { nav.popBackStack() }) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.volver))
+                            }
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { irA(nav, Rutas.ALERTAS) }) {
+                            BadgedBox(badge = { if (sinLeer > 0) Badge { Text("$sinLeer") } }) {
+                                Icon(Icons.Outlined.Notifications, stringResource(R.string.nav_alertas))
                             }
                         }
                     },
@@ -171,6 +185,8 @@ fun AppPrincipal(sesion: Sesion) {
                 composable(Rutas.MOVIMIENTOS) { MovimientosScreen(alNuevo = { nav.navigate(Rutas.MOVIMIENTO_FORM) }) }
                 composable(Rutas.MOVIMIENTO_FORM) { MovimientoFormScreen(alGuardar = { nav.popBackStack() }) }
 
+                composable(Rutas.ALERTAS) { AlertasScreen() }
+                composable(Rutas.ACTIVIDAD) { ActividadScreen() }
             }
         }
     }
