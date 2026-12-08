@@ -18,6 +18,8 @@ import mx.gpcore.ikamoney.deudas.repositories.DeudaRepository
 import mx.gpcore.ikamoney.deudas.services.DeudaService
 import mx.gpcore.ikamoney.movimientos.repositories.MovimientoRepository
 import mx.gpcore.ikamoney.movimientos.services.MovimientoService
+import mx.gpcore.ikamoney.priorizador.repositories.PriorizadorRepository
+import mx.gpcore.ikamoney.priorizador.services.PriorizadorService
 import mx.gpcore.ikamoney.tarjetas.repositories.TarjetaRepository
 import mx.gpcore.ikamoney.tarjetas.services.TarjetaService
 
@@ -47,6 +49,7 @@ class AppContainer(context: Context) {
     val googleAuth = GoogleAuthService()
 
     val authRepository = AuthRepository(api.crear<AuthService>(), almacenSesion, baseLocal, json)
+    val priorizadorRepository = PriorizadorRepository(api.crear<PriorizadorService>(), cache)
     val tarjetaRepository = TarjetaRepository(api.crear<TarjetaService>(), baseLocal.tarjetaDao(), cache, json)
     val deudaRepository = DeudaRepository(api.crear<DeudaService>(), baseLocal.deudaDao(), json)
     val movimientoRepository = MovimientoRepository(api.crear<MovimientoService>(), cache, json)
