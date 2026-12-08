@@ -60,6 +60,7 @@ import mx.gpcore.ikamoney.core.session.Sesion
 import mx.gpcore.ikamoney.core.ui.components.contenedorApp
 import mx.gpcore.ikamoney.core.ui.theme.Ika
 import mx.gpcore.ikamoney.deudas.views.DeudaFormScreen
+import mx.gpcore.ikamoney.inicio.views.InicioScreen
 import mx.gpcore.ikamoney.movimientos.views.MovimientoFormScreen
 import mx.gpcore.ikamoney.movimientos.views.MovimientosScreen
 import mx.gpcore.ikamoney.perfil.views.PerfilScreen
@@ -152,7 +153,7 @@ fun AppPrincipal(sesion: Sesion) {
             },
         ) { relleno ->
             NavHost(navController = nav, startDestination = Rutas.INICIO, modifier = Modifier.padding(relleno)) {
-                composable(Rutas.INICIO) { EnConstruccion() }
+                composable(Rutas.INICIO) { InicioScreen(sesion.nombre, alNavegar = { irA(nav, it) }) }
                 composable(Rutas.BALANCE) { BalanceScreen(alRegistrarMovimiento = { nav.navigate(Rutas.MOVIMIENTO_FORM) }) }
                 composable(Rutas.PRIORIZADOR) { PriorizadorScreen(alAgregarDeuda = { nav.navigate(Rutas.TARJETAS) }) }
                 composable(Rutas.SCORE) { ScoreScreen(alNavegar = { irA(nav, it) }) }
@@ -192,12 +193,6 @@ fun AppPrincipal(sesion: Sesion) {
             }
         }
     }
-}
-
-/** Temporal: pantalla de inicio mientras se integra feature/inicio. */
-@Composable
-private fun EnConstruccion() {
-    Text(stringResource(R.string.app_name) + " · en construcción", Modifier.padding(24.dp), color = Ika.Azul)
 }
 
 private fun argOpcional(nombre: String) = navArgument(nombre) {
