@@ -56,6 +56,7 @@ import mx.gpcore.ikamoney.R
 import mx.gpcore.ikamoney.core.session.Sesion
 import mx.gpcore.ikamoney.core.ui.components.contenedorApp
 import mx.gpcore.ikamoney.core.ui.theme.Ika
+import mx.gpcore.ikamoney.deudas.views.DeudaFormScreen
 
 private val RUTAS_PRINCIPALES = (PESTANAS + GRUPOS_MENU.flatMap { it.second }).map { it.ruta }.toSet()
 
@@ -128,6 +129,10 @@ fun AppPrincipal(sesion: Sesion) {
         ) { relleno ->
             NavHost(navController = nav, startDestination = Rutas.INICIO, modifier = Modifier.padding(relleno)) {
                 composable(Rutas.INICIO) { EnConstruccion() }
+
+                composable(Rutas.DEUDA_FORM, arguments = listOf(argOpcional("id"))) { e ->
+                    DeudaFormScreen(deudaId = e.arguments?.getLong("id")?.takeIf { it > 0 }, alTerminar = { nav.popBackStack() })
+                }
 
             }
         }
