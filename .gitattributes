@@ -1,0 +1,6 @@
+# Finales de línea iguales en Windows, macOS y Linux (evita diffs falsos entre integrantes)
+* text=auto eol=lf
+*.bat -text
+*.jar binary
+*.png binary
+*.webp binary

@@ -1,0 +1,8 @@
+# Copia este archivo como local.properties (no se sube a Git) y llena los valores.
+# Android Studio agrega solo la línea sdk.dir.
+
+# URL del backend con / al final. Sin esto: http://10.0.2.2:8000/ (backend local visto desde el emulador)
+API_URL=https://tu-api.cloudapp.azure.com/
+
+# "Web client ID" de Google Cloud Console (docs/GOOGLE_SIGN_IN.md)
+GOOGLE_WEB_CLIENT_ID=
