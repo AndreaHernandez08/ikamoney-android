@@ -6,6 +6,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import mx.gpcore.ikamoney.actividad.repositories.ActividadRepository
+import mx.gpcore.ikamoney.actividad.services.ActividadService
+import mx.gpcore.ikamoney.alertas.repositories.AlertaRepository
+import mx.gpcore.ikamoney.alertas.services.AlertaService
 import mx.gpcore.ikamoney.auth.repositories.AuthRepository
 import mx.gpcore.ikamoney.auth.services.AuthService
 import mx.gpcore.ikamoney.auth.services.GoogleAuthService
@@ -59,4 +63,6 @@ class AppContainer(context: Context) {
     val tarjetaRepository = TarjetaRepository(api.crear<TarjetaService>(), baseLocal.tarjetaDao(), cache, json)
     val deudaRepository = DeudaRepository(api.crear<DeudaService>(), baseLocal.deudaDao(), json)
     val movimientoRepository = MovimientoRepository(api.crear<MovimientoService>(), cache, json)
+    val alertaRepository = AlertaRepository(api.crear<AlertaService>(), cache, json)
+    val actividadRepository = ActividadRepository(api.crear<ActividadService>(), cache)
 }
