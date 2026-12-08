@@ -1,0 +1,38 @@
+package mx.gpcore.ikamoney.core.di
+
+import android.content.Context
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import mx.gpcore.ikamoney.core.database.CacheJson
+import mx.gpcore.ikamoney.core.database.IkaDatabase
+import mx.gpcore.ikamoney.core.network.ClienteApi
+import mx.gpcore.ikamoney.core.network.JsonIka
+import mx.gpcore.ikamoney.core.session.AlmacenSesion
+
+/**
+ * Inyección de dependencias manual: un solo lugar donde se arma la app. Cada feature recibe solo lo que
+ * usa (su Service de Retrofit, su DAO de Room y la caché), así sus ViewModels se prueban con dobles.
+ */
+class AppContainer(context: Context) {
+    private val alcance = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val json = JsonIka
+
+    val almacenSesion = AlmacenSesion(context)
+    val baseLocal: IkaDatabase = IkaDatabase.crear(context)
+    private val cache = CacheJson(baseLocal.cacheDao(), json)
+
+    private val api = ClienteApi(
+        tokenActual = { almacenSesion.tokenActual },
+        // Token vencido o revocado: se borra la sesión y la raíz de navegación regresa al login.
+        alNoAutorizado = {
+            alcance.launch {
+                almacenSesion.borrar()
+                withContext(Dispatchers.IO) { baseLocal.clearAllTables() }
+            }
+        },
+    )
+
+}
