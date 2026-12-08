@@ -1,15 +1,14 @@
 package mx.gpcore.ikamoney.core.navigation
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import mx.gpcore.ikamoney.auth.views.LoginScreen
+import mx.gpcore.ikamoney.auth.views.RecuperarScreen
+import mx.gpcore.ikamoney.auth.views.RegistroScreen
 import mx.gpcore.ikamoney.core.session.EstadoSesion
 import mx.gpcore.ikamoney.core.ui.components.Cargando
 import mx.gpcore.ikamoney.core.ui.components.contenedorApp
@@ -31,6 +30,15 @@ fun IkaMoneyRaiz() {
 
 @Composable
 private fun NavegacionAcceso() {
-    // Temporal: las pantallas de acceso llegan con feature/auth-google.
-    Text("Inicio de sesión en construcción", Modifier.padding(24.dp))
+    val nav = rememberNavController()
+    NavHost(navController = nav, startDestination = Rutas.LOGIN) {
+        composable(Rutas.LOGIN) {
+            LoginScreen(
+                alRegistrarse = { nav.navigate(Rutas.REGISTRO) },
+                alOlvidarContrasena = { nav.navigate(Rutas.RECUPERAR) },
+            )
+        }
+        composable(Rutas.REGISTRO) { RegistroScreen(alIrALogin = { nav.popBackStack() }) }
+        composable(Rutas.RECUPERAR) { RecuperarScreen(alVolver = { nav.popBackStack() }) }
+    }
 }
