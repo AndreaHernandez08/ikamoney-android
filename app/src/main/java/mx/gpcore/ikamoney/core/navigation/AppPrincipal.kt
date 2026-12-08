@@ -53,6 +53,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import kotlinx.coroutines.launch
 import mx.gpcore.ikamoney.R
+import mx.gpcore.ikamoney.balance.views.BalanceScreen
 import mx.gpcore.ikamoney.core.session.Sesion
 import mx.gpcore.ikamoney.core.ui.components.contenedorApp
 import mx.gpcore.ikamoney.core.ui.theme.Ika
@@ -60,6 +61,7 @@ import mx.gpcore.ikamoney.deudas.views.DeudaFormScreen
 import mx.gpcore.ikamoney.movimientos.views.MovimientoFormScreen
 import mx.gpcore.ikamoney.movimientos.views.MovimientosScreen
 import mx.gpcore.ikamoney.priorizador.views.PriorizadorScreen
+import mx.gpcore.ikamoney.score.views.ScoreScreen
 import mx.gpcore.ikamoney.tarjetas.views.MsiFormScreen
 import mx.gpcore.ikamoney.tarjetas.views.TarjetaDetalleScreen
 import mx.gpcore.ikamoney.tarjetas.views.TarjetaFormScreen
@@ -136,7 +138,9 @@ fun AppPrincipal(sesion: Sesion) {
         ) { relleno ->
             NavHost(navController = nav, startDestination = Rutas.INICIO, modifier = Modifier.padding(relleno)) {
                 composable(Rutas.INICIO) { EnConstruccion() }
+                composable(Rutas.BALANCE) { BalanceScreen(alRegistrarMovimiento = { nav.navigate(Rutas.MOVIMIENTO_FORM) }) }
                 composable(Rutas.PRIORIZADOR) { PriorizadorScreen(alAgregarDeuda = { nav.navigate(Rutas.TARJETAS) }) }
+                composable(Rutas.SCORE) { ScoreScreen(alNavegar = { irA(nav, it) }) }
 
                 composable(Rutas.TARJETAS) {
                     TarjetasScreen(

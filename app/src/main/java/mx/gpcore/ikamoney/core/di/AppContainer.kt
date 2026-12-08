@@ -9,6 +9,8 @@ import kotlinx.coroutines.withContext
 import mx.gpcore.ikamoney.auth.repositories.AuthRepository
 import mx.gpcore.ikamoney.auth.services.AuthService
 import mx.gpcore.ikamoney.auth.services.GoogleAuthService
+import mx.gpcore.ikamoney.balance.repositories.BalanceRepository
+import mx.gpcore.ikamoney.balance.services.BalanceService
 import mx.gpcore.ikamoney.core.database.CacheJson
 import mx.gpcore.ikamoney.core.database.IkaDatabase
 import mx.gpcore.ikamoney.core.network.ClienteApi
@@ -20,6 +22,8 @@ import mx.gpcore.ikamoney.movimientos.repositories.MovimientoRepository
 import mx.gpcore.ikamoney.movimientos.services.MovimientoService
 import mx.gpcore.ikamoney.priorizador.repositories.PriorizadorRepository
 import mx.gpcore.ikamoney.priorizador.services.PriorizadorService
+import mx.gpcore.ikamoney.score.repositories.ScoreRepository
+import mx.gpcore.ikamoney.score.services.ScoreService
 import mx.gpcore.ikamoney.tarjetas.repositories.TarjetaRepository
 import mx.gpcore.ikamoney.tarjetas.services.TarjetaService
 
@@ -49,7 +53,9 @@ class AppContainer(context: Context) {
     val googleAuth = GoogleAuthService()
 
     val authRepository = AuthRepository(api.crear<AuthService>(), almacenSesion, baseLocal, json)
+    val balanceRepository = BalanceRepository(api.crear<BalanceService>(), cache)
     val priorizadorRepository = PriorizadorRepository(api.crear<PriorizadorService>(), cache)
+    val scoreRepository = ScoreRepository(api.crear<ScoreService>(), cache)
     val tarjetaRepository = TarjetaRepository(api.crear<TarjetaService>(), baseLocal.tarjetaDao(), cache, json)
     val deudaRepository = DeudaRepository(api.crear<DeudaService>(), baseLocal.deudaDao(), json)
     val movimientoRepository = MovimientoRepository(api.crear<MovimientoService>(), cache, json)
