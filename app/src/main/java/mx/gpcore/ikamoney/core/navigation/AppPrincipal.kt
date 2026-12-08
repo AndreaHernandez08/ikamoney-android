@@ -57,6 +57,10 @@ import mx.gpcore.ikamoney.core.session.Sesion
 import mx.gpcore.ikamoney.core.ui.components.contenedorApp
 import mx.gpcore.ikamoney.core.ui.theme.Ika
 import mx.gpcore.ikamoney.deudas.views.DeudaFormScreen
+import mx.gpcore.ikamoney.tarjetas.views.MsiFormScreen
+import mx.gpcore.ikamoney.tarjetas.views.TarjetaDetalleScreen
+import mx.gpcore.ikamoney.tarjetas.views.TarjetaFormScreen
+import mx.gpcore.ikamoney.tarjetas.views.TarjetasScreen
 
 private val RUTAS_PRINCIPALES = (PESTANAS + GRUPOS_MENU.flatMap { it.second }).map { it.ruta }.toSet()
 
@@ -130,8 +134,31 @@ fun AppPrincipal(sesion: Sesion) {
             NavHost(navController = nav, startDestination = Rutas.INICIO, modifier = Modifier.padding(relleno)) {
                 composable(Rutas.INICIO) { EnConstruccion() }
 
+                composable(Rutas.TARJETAS) {
+                    TarjetasScreen(
+                        alAbrirTarjeta = { nav.navigate(Rutas.tarjetaDetalle(it)) },
+                        alNuevaTarjeta = { nav.navigate(Rutas.tarjetaForm()) },
+                        alNuevaDeuda = { nav.navigate(Rutas.deudaForm()) },
+                        alEditarDeuda = { nav.navigate(Rutas.deudaForm(it)) },
+                    )
+                }
+                composable(Rutas.TARJETA_DETALLE, arguments = listOf(navArgument("id") { type = NavType.LongType })) { e ->
+                    val id = e.arguments?.getLong("id") ?: 0L
+                    TarjetaDetalleScreen(
+                        tarjetaId = id,
+                        alEditar = { nav.navigate(Rutas.tarjetaForm(id)) },
+                        alAgregarMsi = { nav.navigate(Rutas.msiForm(id)) },
+                        alEliminada = { nav.popBackStack() },
+                    )
+                }
+                composable(Rutas.TARJETA_FORM, arguments = listOf(argOpcional("id"))) { e ->
+                    TarjetaFormScreen(tarjetaId = e.arguments?.getLong("id")?.takeIf { it > 0 }, alGuardar = { nav.popBackStack() })
+                }
                 composable(Rutas.DEUDA_FORM, arguments = listOf(argOpcional("id"))) { e ->
                     DeudaFormScreen(deudaId = e.arguments?.getLong("id")?.takeIf { it > 0 }, alTerminar = { nav.popBackStack() })
+                }
+                composable(Rutas.MSI_FORM, arguments = listOf(navArgument("tarjetaId") { type = NavType.LongType })) { e ->
+                    MsiFormScreen(tarjetaId = e.arguments?.getLong("tarjetaId") ?: 0L, alGuardar = { nav.popBackStack() })
                 }
 
             }

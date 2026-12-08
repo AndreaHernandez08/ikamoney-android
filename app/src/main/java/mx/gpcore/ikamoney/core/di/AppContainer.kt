@@ -16,6 +16,8 @@ import mx.gpcore.ikamoney.core.network.JsonIka
 import mx.gpcore.ikamoney.core.session.AlmacenSesion
 import mx.gpcore.ikamoney.deudas.repositories.DeudaRepository
 import mx.gpcore.ikamoney.deudas.services.DeudaService
+import mx.gpcore.ikamoney.tarjetas.repositories.TarjetaRepository
+import mx.gpcore.ikamoney.tarjetas.services.TarjetaService
 
 /**
  * Inyección de dependencias manual: un solo lugar donde se arma la app. Cada feature recibe solo lo que
@@ -43,5 +45,6 @@ class AppContainer(context: Context) {
     val googleAuth = GoogleAuthService()
 
     val authRepository = AuthRepository(api.crear<AuthService>(), almacenSesion, baseLocal, json)
+    val tarjetaRepository = TarjetaRepository(api.crear<TarjetaService>(), baseLocal.tarjetaDao(), cache, json)
     val deudaRepository = DeudaRepository(api.crear<DeudaService>(), baseLocal.deudaDao(), json)
 }
